@@ -567,7 +567,7 @@ if user_query:
             evidence = fetch_evidence_for_claims(
                 claims,
                 search_topic,
-                custom_context=custom_context,
+                custom_context="",
                 search_queries=planned_queries
             )
             audit_output = run_verification_agent(
