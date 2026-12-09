@@ -547,7 +547,7 @@ if user_query:
             st.write("**Step 1** · Drafting the answer...")
             decision_output = run_decision_agent(
                 user_query,
-                inject_hallucination=stress_mode,
+                inject_hallucination=False,,
                 chat_history=recent_history,
                 study_mode=study_mode,
                 marks_choice=marks_choice
