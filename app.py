@@ -21,131 +21,722 @@ from storage import (
 
 st.set_page_config(
     page_title="TruthLens",
-    page_icon="✻",
+    page_icon="🔷",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 # ==========================================
-# WARM MINIMAL THEME (Claude-inspired)
+# OPTICAL PRISM SVG LOGOS (NO EXTERNAL FILES)
+# ==========================================
+PRISM_LOGO_SM = '<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#4F46E5"/></linearGradient></defs><circle cx="12.5" cy="16" r="8.2" stroke="url(#pg1)" stroke-width="2.3" fill="rgba(2,132,199,0.10)"/><circle cx="19.5" cy="16" r="8.2" stroke="#4F46E5" stroke-width="2.3" fill="rgba(79,70,229,0.08)"/><path d="M16 11.2L17.8 16L16 20.8L14.2 16L16 11.2Z" fill="url(#pg1)"/></svg>'
+
+PRISM_LOGO_MD = '<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg2" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#4F46E5"/></linearGradient></defs><circle cx="12.5" cy="16" r="8.2" stroke="url(#pg2)" stroke-width="2.3" fill="rgba(2,132,199,0.12)"/><circle cx="19.5" cy="16" r="8.2" stroke="#4F46E5" stroke-width="2.3" fill="rgba(79,70,229,0.10)"/><path d="M16 11.2L17.8 16L16 20.8L14.2 16L16 11.2Z" fill="url(#pg2)"/></svg>'
+
+PRISM_LOGO_LG = '<svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg3" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#4F46E5"/></linearGradient></defs><circle cx="12.5" cy="16" r="8.2" stroke="url(#pg3)" stroke-width="2.2" fill="rgba(2,132,199,0.12)"/><circle cx="19.5" cy="16" r="8.2" stroke="#4F46E5" stroke-width="2.2" fill="rgba(79,70,229,0.10)"/><path d="M16 10.8L18 16L16 21.2L14 16L16 10.8Z" fill="url(#pg3)"/></svg>'
+
+# ==========================================
+# OPTICAL PRISM THEME (UNIQUE TRUTHLENS UI)
 # ==========================================
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&display=swap');
-:root{--bg:#faf9f5;--side:#f0eee6;--card:#ffffff;--line:#e8e6dc;--ink:#141413;--mute:#73726c;--clay:#c96442;--clay2:#d97757;--tint:#f5e6df;}
-html, body, [class*="css"]{font-family:'Inter',-apple-system,sans-serif;color:var(--ink);}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #F7F9FC;
+  --side: #EEF3F9;
+  --card: #FFFFFF;
+  --line: #DCE4F0;
+  --line-strong: #CBD5E1;
+  --ink: #0F172A;
+  --ink-soft: #334155;
+  --mute: #64748B;
+  --sky: #0284C7;
+  --indigo: #4F46E5;
+  --prism: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
+  --prism-soft: linear-gradient(135deg, rgba(2,132,199,0.10) 0%, rgba(79,70,229,0.10) 100%);
+  --tint: #E0F2FE;
+  --rose: #E11D48;
+  --rose-bg: #FFF1F2;
+  --rose-line: #FECDD3;
+  --emerald: #059669;
+  --emerald-bg: #ECFDF5;
+  --emerald-line: #A7F3D0;
+}
+
+html, body, [class*="css"] {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+}
+
 #MainMenu,
 [data-testid="stMainMenu"],
+[data-testid="stToolbarActions"],
 footer,
 [data-testid="stFooter"],
-[data-testid="stToolbar"],
 [data-testid="stDecoration"],
 [data-testid="stStatusWidget"],
 [data-testid="stAppDeployButton"],
 .stDeployButton,
 [class*="viewerBadge"],
 [data-testid="manage-app-button"] {
-    visibility: hidden !important;
-    display: none !important;
+  visibility: hidden !important;
+  display: none !important;
 }
-[data-testid="stAppViewContainer"]{background:var(--bg);}
-[data-testid="stHeader"]{background:transparent !important;}
-.block-container{max-width:820px;padding-top:2.2rem !important;padding-bottom:6rem;}
-[data-testid="stSidebar"]{background:var(--side);border-right:1px solid var(--line);}
-[data-testid="stSidebar"] .block-container{padding-top:1.4rem !important;}
-[data-testid="stSidebar"] h5{font-family:'Source Serif 4',serif;font-weight:500;color:var(--ink);font-size:1rem;}
 
-/* Brand + user */
-.sidebar-brand{padding:.2rem .2rem .9rem .2rem;margin-bottom:.6rem;}
-.sidebar-brand-title{font-family:'Source Serif 4',serif;font-size:1.35rem;font-weight:500;color:var(--ink);margin:0;}
-.sidebar-brand-sub{font-size:.72rem;color:var(--mute);margin:2px 0 0 0;}
-.user-pill{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:.75rem;font-size:.82rem;font-weight:500;}
+/* Keep sidebar re-open button always visible */
+[data-testid="stHeader"] {
+  background: transparent !important;
+  visibility: visible !important;
+}
+[data-testid="stExpandSidebarButton"],
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapsedControl"] {
+  visibility: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DCE4F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+  color: #0284C7 !important;
+}
+[data-testid="stExpandSidebarButton"]:hover,
+[data-testid="collapsedControl"]:hover,
+[data-testid="stSidebarCollapsedControl"]:hover {
+  border-color: #0284C7 !important;
+  background: #F0F9FF !important;
+}
+
+[data-testid="stAppViewContainer"] {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 86% 6%, rgba(2, 132, 199, 0.08), transparent 34%),
+    radial-gradient(circle at 12% 92%, rgba(79, 70, 229, 0.06), transparent 36%);
+}
+
+.block-container {
+  max-width: 860px;
+  padding-top: 2rem !important;
+  padding-bottom: 6rem;
+}
+
+/* Sidebar (Ice-Slate) */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #EEF3F9 0%, #E8EFF7 100%);
+  border-right: 1px solid var(--line);
+}
+[data-testid="stSidebar"] .block-container {
+  padding-top: 1.3rem !important;
+}
+[data-testid="stSidebar"] hr {
+  border-color: var(--line);
+  margin: 0.9rem 0;
+}
+[data-testid="stSidebar"] h5 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mute);
+  font-size: 0.72rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Brand + User Pill */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.25rem 0.2rem 0.85rem 0.2rem;
+  margin-bottom: 0.45rem;
+}
+.sidebar-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  flex-shrink: 0;
+}
+.sidebar-brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.1;
+}
+.sidebar-brand-sub {
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: var(--mute);
+  margin: 2px 0 0 0;
+}
+.user-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin-bottom: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+}
+.user-online-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--emerald);
+  background: var(--emerald-bg);
+  border: 1px solid var(--emerald-line);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
 
 /* Buttons */
-.stButton > button[kind="primary"]{background:var(--clay);color:#fff;border:none;border-radius:10px;font-weight:500;padding:.55rem 1rem;transition:background .15s ease;}
-.stButton > button[kind="primary"]:hover{background:#b5573a;color:#fff;}
-.stButton > button[kind="secondary"]{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-weight:500;font-size:.85rem;transition:all .15s ease;}
-.stButton > button[kind="secondary"]:hover{border-color:var(--clay2);color:var(--clay);background:#fffaf7;}
-[data-testid="stDownloadButton"] button{border-radius:10px;border:1px solid var(--line);font-weight:500;}
-[data-testid="stDownloadButton"] button:hover{border-color:var(--clay2);color:var(--clay);}
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="baseButton-primary"] {
+  background: var(--prism) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 11px !important;
+  font-weight: 600 !important;
+  font-size: 0.86rem !important;
+  padding: 0.55rem 1rem !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.24) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+}
+.stButton > button[kind="primary"]:hover,
+.stButton > button[data-testid="baseButton-primary"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.30) !important;
+  filter: brightness(1.04);
+  color: #FFFFFF !important;
+}
+.stButton > button[kind="secondary"],
+.stButton > button[data-testid="baseButton-secondary"] {
+  background: var(--card) !important;
+  color: var(--ink-soft) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  font-size: 0.83rem !important;
+  transition: all 0.15s ease !important;
+}
+.stButton > button[kind="secondary"]:hover,
+.stButton > button[data-testid="baseButton-secondary"]:hover {
+  border-color: var(--sky) !important;
+  color: var(--sky) !important;
+  background: #F8FBFF !important;
+}
+[data-testid="stDownloadButton"] button {
+  border-radius: 11px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+}
+[data-testid="stDownloadButton"] button:hover {
+  border-color: var(--sky) !important;
+  color: var(--sky) !important;
+  background: #F0F9FF !important;
+}
 
-/* Inputs, tabs */
-[data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="select"] > div{border-radius:10px !important;}
-[data-baseweb="input"]:focus-within{border-color:var(--clay2) !important;box-shadow:0 0 0 3px rgba(217,119,87,.18) !important;}
-[data-baseweb="tab-list"]{gap:4px;background:var(--side);padding:4px;border-radius:12px;}
-[data-baseweb="tab"]{border-radius:9px !important;font-weight:500;height:2.4rem;z-index:1;}
-[data-baseweb="tab-highlight"]{background:#fff !important;border-radius:9px !important;height:100% !important;box-shadow:0 1px 4px rgba(20,20,19,.1);z-index:0;}
-[data-baseweb="tab-border"]{display:none;}
-[data-testid="stChatInput"]{border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:0 4px 24px rgba(20,20,19,.07);}
-[data-testid="stChatInput"]:focus-within{border-color:var(--clay2);}
-[data-testid="stExpander"]{border:1px solid var(--line);border-radius:12px;background:var(--card);}
+/* Toggle Switch */
+[data-testid="stToggle"] input:checked + div,
+div[role="switch"][aria-checked="true"] {
+  background: var(--prism) !important;
+}
 
-/* Header */
-.grand-hero{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 0 1rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line);}
-.hero-left{display:flex;align-items:center;gap:12px;}
-.hero-emblem{font-size:1.9rem;line-height:1;color:var(--clay2);}
-.hero-title{font-family:'Source Serif 4',serif;font-size:1.55rem;font-weight:500;margin:0;color:var(--ink);line-height:1.1;}
-.hero-sub{font-size:.8rem;color:var(--mute);margin:3px 0 0 0;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:6px 13px;border-radius:999px;font-size:.75rem;font-weight:500;color:var(--mute);}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#3d9a6b;display:inline-block;}
+/* Inputs, Tabs, Expanders */
+[data-baseweb="input"],
+[data-baseweb="base-input"],
+[data-baseweb="select"] > div {
+  border-radius: 11px !important;
+  border-color: var(--line) !important;
+  background: var(--card) !important;
+}
+[data-baseweb="input"]:focus-within,
+[data-baseweb="select"] > div:focus-within {
+  border-color: var(--sky) !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16) !important;
+}
+[data-baseweb="tab-list"] {
+  gap: 5px;
+  background: var(--side);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+[data-baseweb="tab"] {
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+  font-size: 0.86rem !important;
+  height: 2.45rem;
+  z-index: 1;
+}
+[data-baseweb="tab-highlight"] {
+  background: var(--card) !important;
+  border-radius: 9px !important;
+  height: 100% !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  z-index: 0;
+}
+[data-baseweb="tab-border"] {
+  display: none;
+}
+[data-testid="stChatInput"] {
+  border-radius: 18px !important;
+  border: 1.5px solid var(--line) !important;
+  background: var(--card) !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07) !important;
+}
+[data-testid="stChatInput"]:focus-within {
+  border-color: var(--sky) !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15), 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+}
+[data-testid="stChatInputSubmitButton"] {
+  background: var(--prism) !important;
+  color: #FFFFFF !important;
+  border-radius: 11px !important;
+}
+[data-testid="stExpander"] {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: var(--card) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+}
 
-/* Chat */
-[data-testid="stChatMessage"]{background:transparent;border:none;padding:.9rem .2rem;margin-bottom:.4rem;}
-[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]){background:var(--side);border-radius:16px;padding:.9rem 1.1rem;}
-[data-testid="stChatMessage"] .stMarkdown h1, [data-testid="stChatMessage"] .stMarkdown h2, [data-testid="stChatMessage"] .stMarkdown h3{font-family:'Source Serif 4',serif !important;color:var(--ink) !important;font-weight:500 !important;}
-[data-testid="stChatMessage"] .stMarkdown h1{font-size:1.35rem !important;margin:1rem 0 .4rem !important;}
-[data-testid="stChatMessage"] .stMarkdown h2{font-size:1.2rem !important;margin:1rem 0 .4rem !important;}
-[data-testid="stChatMessage"] .stMarkdown h3{font-size:1.05rem !important;margin:.8rem 0 .3rem !important;}
-[data-testid="stChatMessage"] .stMarkdown p, [data-testid="stChatMessage"] .stMarkdown li{font-size:.95rem;line-height:1.7;color:#2b2a27;}
-[data-testid="stChatMessage"] table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:.7rem 0;font-size:.86rem;}
-[data-testid="stChatMessage"] thead th{background:var(--side);font-weight:600;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);}
-[data-testid="stChatMessage"] tbody td{padding:8px 12px;border-bottom:1px solid #f0eee6;}
+/* Grand Prism Header */
+.grand-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0 1rem 0;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.hero-emblem-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.10);
+}
+.hero-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.hero-sub {
+  font-size: 0.79rem;
+  font-weight: 500;
+  color: var(--mute);
+  margin: 3px 0 0 0;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--emerald-line);
+  background: var(--emerald-bg);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #065F46;
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+}
 
-/* KPI */
-.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.2rem;}
-@media (max-width:768px){.kpi-strip{grid-template-columns:repeat(2,1fr);}}
-.kpi-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
-.kpi-lbl{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);}
-.kpi-val{font-family:'Source Serif 4',serif;font-size:1.55rem;font-weight:500;color:var(--ink);margin-top:2px;line-height:1.2;}
-.kpi-sub{font-size:.73rem;color:var(--mute);margin-top:2px;}
-.kpi-bar-track{width:100%;height:4px;background:#efece0;border-radius:999px;margin-top:7px;overflow:hidden;}
-.study-chip{display:inline-block;margin-bottom:10px;padding:3px 12px;border-radius:999px;background:var(--tint);color:var(--clay);font-size:.75rem;font-weight:500;}
+/* Chat Messages */
+[data-testid="stChatMessage"] {
+  background: transparent;
+  border: none;
+  padding: 0.85rem 0.2rem;
+  margin-bottom: 0.45rem;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  background: linear-gradient(135deg, #EBF3FC 0%, #EEF2FF 100%);
+  border: 1px solid #D5E4F7;
+  border-radius: 16px;
+  padding: 0.9rem 1.15rem;
+}
+[data-testid="stChatMessage"] .stMarkdown h1,
+[data-testid="stChatMessage"] .stMarkdown h2,
+[data-testid="stChatMessage"] .stMarkdown h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+}
+[data-testid="stChatMessage"] .stMarkdown h1 { font-size: 1.28rem !important; margin: 1rem 0 0.4rem !important; }
+[data-testid="stChatMessage"] .stMarkdown h2 { font-size: 1.14rem !important; margin: 0.95rem 0 0.4rem !important; }
+[data-testid="stChatMessage"] .stMarkdown h3 { font-size: 1.02rem !important; margin: 0.8rem 0 0.3rem !important; }
+[data-testid="stChatMessage"] .stMarkdown p,
+[data-testid="stChatMessage"] .stMarkdown li {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+[data-testid="stChatMessage"] table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0.8rem 0;
+  font-size: 0.86rem;
+  background: var(--card);
+}
+[data-testid="stChatMessage"] thead th {
+  background: #F1F5F9;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+}
+[data-testid="stChatMessage"] tbody td {
+  padding: 9px 13px;
+  border-bottom: 1px solid #EEF2F6;
+  color: var(--ink-soft);
+}
+[data-testid="stChatMessage"] tbody tr:last-child td {
+  border-bottom: none;
+}
 
-/* Steps */
-.step-row{display:flex;align-items:center;justify-content:space-between;margin-top:1.2rem;margin-bottom:.5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);}
-.step-left{display:flex;align-items:center;gap:10px;}
-.step-num{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:6px;letter-spacing:.06em;}
-.num-slate{background:#ece9df;color:#5a5850;}
-.num-rose{background:#fbe4e1;color:#b13a2c;}
-.num-green{background:#e0f1e6;color:#26734a;}
-.num-royal{background:var(--clay);color:#fff;}
-.step-heading{font-family:'Source Serif 4',serif;font-size:1.02rem;font-weight:500;color:var(--ink);}
-.step-tag{font-size:.72rem;color:var(--mute);border:1px solid var(--line);padding:2px 10px;border-radius:999px;background:var(--card);}
+/* 4-Card Prism KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+  margin-bottom: 1.3rem;
+}
+@media (max-width: 768px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+}
+.kpi-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 15px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--prism);
+  opacity: 0.85;
+}
+.kpi-lbl {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+.kpi-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-top: 3px;
+  line-height: 1.2;
+}
+.kpi-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--mute);
+  margin-top: 3px;
+}
+.kpi-bar-track {
+  width: 100%;
+  height: 5px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.kpi-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+}
+.kpi-pip-ok {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: inline-block;
+}
+.kpi-pip-bad {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+  display: inline-block;
+}
+.study-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 11px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--prism-soft);
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
 
-/* Audit */
-.diff-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--card);}
-.diff-wrong{background:#fdf3f1;padding:11px 15px;border-bottom:1px solid #f4dcd7;border-left:3px solid #c0412f;font-size:.87rem;line-height:1.55;color:#4a1d16;}
-.diff-right{background:#f3f9f5;padding:11px 15px;border-left:3px solid #3d9a6b;font-size:.87rem;line-height:1.55;color:#143d29;}
-.err-pill{display:inline-block;background:#c0412f;color:#fff;font-size:.65rem;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;}
-.diff-src{display:block;margin-top:6px;font-size:.76rem;color:var(--mute);}
-.clean-verified-banner{background:#f3f9f5;border:1px solid #cfe7d8;color:#1f6b45;border-radius:10px;padding:10px 15px;font-size:.87rem;font-weight:500;margin-bottom:10px;}
-.verified-accent-bar{height:3px;border-radius:999px;background:var(--clay2);margin-bottom:8px;width:56px;}
+/* Connected 3-Step Prism Headers */
+.step-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.35rem;
+  margin-bottom: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  background: rgba(238, 243, 249, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.step-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 7px;
+  letter-spacing: 0.05em;
+}
+.num-slate { background: #E2E8F0; color: #334155; }
+.num-rose { background: #FFE4E6; color: #BE123C; }
+.num-green { background: #D1FAE5; color: #047857; }
+.num-royal { background: var(--prism); color: #FFFFFF; box-shadow: 0 2px 8px rgba(2,132,199,0.28); }
+.step-heading {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.step-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--mute);
+  border: 1px solid var(--line);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--card);
+}
 
-/* Welcome */
-.welcome-panel{text-align:center;padding:3.2rem 1rem 1.6rem 1rem;}
-.welcome-kicker{display:block;font-size:2.2rem;color:var(--clay2);margin-bottom:.6rem;line-height:1;}
-.welcome-panel h2{font-family:'Source Serif 4',serif;font-size:2.3rem;font-weight:500;color:var(--ink);margin:0 0 .6rem 0;letter-spacing:-.01em;}
-.welcome-panel p{font-size:.97rem;color:var(--mute);max-width:520px;margin:0 auto 1.4rem auto;line-height:1.65;}
-.prompt-card-meta{background:var(--card);border:1px solid var(--line) !important;border-radius:14px;padding:1rem 1.1rem .7rem 1.1rem;margin-bottom:.5rem;transition:all .2s ease;}
-.prompt-card-meta:hover{border-color:var(--clay2) !important;box-shadow:0 6px 18px rgba(20,20,19,.07);}
-.prompt-card-title{font-family:'Source Serif 4',serif;font-size:1rem;font-weight:500;margin:0 0 4px 0;}
-.prompt-card-desc{font-size:.79rem;color:var(--mute);margin:0;line-height:1.5;}
+/* Forensic Audit Diff Cards */
+.diff-card {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 11px;
+  background: var(--card);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+}
+.diff-wrong {
+  background: var(--rose-bg);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rose-line);
+  border-left: 4px solid var(--rose);
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: #4C0519;
+}
+.diff-right {
+  background: var(--emerald-bg);
+  padding: 12px 16px;
+  border-left: 4px solid var(--emerald);
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: #064E3B;
+}
+.err-pill {
+  display: inline-block;
+  background: var(--rose);
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+  letter-spacing: 0.02em;
+}
+.diff-src {
+  display: block;
+  margin-top: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #0F766E;
+  opacity: 0.92;
+}
+.clean-verified-banner {
+  background: var(--emerald-bg);
+  border: 1px solid var(--emerald-line);
+  color: #065F46;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.verified-accent-bar {
+  height: 3.5px;
+  border-radius: 999px;
+  background: var(--prism);
+  margin: 0 0 9px 2px;
+  width: 72px;
+}
 
-/* Login */
-.auth-head{text-align:center;padding:2rem 0 1.4rem 0;}
-.auth-head .mark{font-size:2.4rem;color:var(--clay2);line-height:1;}
-.auth-head h3{font-family:'Source Serif 4',serif;font-size:2rem;font-weight:500;margin:.4rem 0 .35rem 0;}
-.auth-head p{margin:0;color:var(--mute);font-size:.92rem;}
+/* Welcome Showcase */
+.welcome-panel {
+  text-align: center;
+  padding: 3.1rem 1rem 1.8rem 1rem;
+}
+.welcome-kicker-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 10px 30px rgba(2, 132, 199, 0.13);
+}
+.welcome-panel h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 0.65rem 0;
+  letter-spacing: -0.03em;
+}
+.welcome-panel h2 span {
+  background: var(--prism);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.welcome-panel p {
+  font-size: 0.96rem;
+  color: var(--mute);
+  max-width: 520px;
+  margin: 0 auto 1.45rem auto;
+  line-height: 1.65;
+}
+.prism-flow-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+.prism-flow-arrow {
+  color: var(--sky);
+  font-weight: 700;
+}
+
+/* Login Gate Header */
+.auth-head {
+  text-align: center;
+  padding: 2rem 0 1.4rem 0;
+}
+.auth-logo-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.14);
+}
+.auth-head h3 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0.1rem 0 0.35rem 0;
+  color: var(--ink);
+}
+.auth-head p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+.auth-pill {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--prism-soft);
+  border: 1px solid #BFDBFE;
+  color: #0369A1;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -168,13 +759,14 @@ if "messages" not in st.session_state:
 if not st.session_state.logged_in_user:
     _, mid_col, _ = st.columns([1, 1.6, 1])
     with mid_col:
-        st.markdown("""
-        <div class="auth-head">
-          <div class="mark">✻</div>
-          <h3>Welcome to TruthLens</h3>
-          <p>Answers checked by two independent AIs.</p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f"""
+<div class="auth-head">
+  <div class="auth-logo-wrap">{PRISM_LOGO_LG}</div>
+  <h3>Welcome to TruthLens</h3>
+  <p>Answers checked by two independent AIs against live sources.</p>
+  <span class="auth-pill">Dual-Agent Optical Prism Verification</span>
+</div>
+""", unsafe_allow_html=True)
 
         with st.container(border=True):
             tab_login, tab_register = st.tabs(["🔐 Sign In", "✨ Create Account"])
@@ -219,13 +811,13 @@ if not st.session_state.logged_in_user:
 # ==========================================
 # GRAND HERO HEADER (AUTHENTICATED WORKSPACE)
 # ==========================================
-st.markdown("""
+st.markdown(f"""
 <div class="grand-hero">
   <div class="hero-left">
-    <div class="hero-emblem">✻</div>
+    <div class="hero-emblem-box">{PRISM_LOGO_MD}</div>
     <div>
       <p class="hero-title">TruthLens</p>
-      <p class="hero-sub">Answers checked by two AIs</p>
+      <p class="hero-sub">Independent dual-agent fact verification</p>
     </div>
   </div>
   <div class="hero-badge"><span class="live-dot"></span>Live verification</div>
@@ -236,15 +828,21 @@ st.markdown("""
 # SIDEBAR CONTROLS + JSON CHAT HISTORY
 # ==========================================
 with st.sidebar:
-    st.markdown("""
-    <div class="sidebar-brand">
-      <p class="sidebar-brand-title">✻ TruthLens</p>
-      <p class="sidebar-brand-sub">Verified answers</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(f"""
+<div class="sidebar-brand">
+  <div class="sidebar-brand-icon">{PRISM_LOGO_SM}</div>
+  <div>
+    <p class="sidebar-brand-title">TruthLens</p>
+    <p class="sidebar-brand-sub">Verified answers</p>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
     safe_display = html.escape(st.session_state.user_display_name)
-    st.markdown(f'<div class="user-pill"><span>👤 {safe_display}</span><span style="color:#059669; font-size:0.72rem;">● Online</span></div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="user-pill"><span>👤 {safe_display}</span><span class="user-online-tag">● Online</span></div>',
+        unsafe_allow_html=True
+    )
 
     btn_c1, btn_c2 = st.columns([2, 1])
     with btn_c1:
@@ -277,7 +875,6 @@ with st.sidebar:
         )
         st.caption("Exam Mode ON: Stage 4 Academic Proof & Logic Gate is active.")
 
-   
     st.divider()
     st.markdown("##### History")
     saved_sessions = get_user_sessions(st.session_state.logged_in_user)
@@ -303,7 +900,6 @@ with st.sidebar:
                     st.rerun()
 
     st.divider()
-   
 
     with st.expander("Active Models"):
         st.caption(f"**Stage 1 (Agent 1):** `{DECISION_AGENT_MODELS[0]}`")
@@ -341,42 +937,55 @@ def render_assistant_message(msg, turn_index):
         gate_color = "#d97706"
 
     if msg.get("study_tag"):
-        st.markdown(f'<span class="study-chip">🎓 Exam Mode: {html.escape(msg["study_tag"])} · Stage 4 Active</span>', unsafe_allow_html=True)
+        st.markdown(
+            f'<span class="study-chip">🎓 Exam Mode: {html.escape(msg["study_tag"])} · Stage 4 Active</span>',
+            unsafe_allow_html=True
+        )
+
+    pips_html = ""
+    if verifications:
+        pip_spans = "".join(
+            '<span class="kpi-pip-ok"></span>' if v.get("status") == "SUPPORTED" else '<span class="kpi-pip-bad"></span>'
+            for v in verifications[:12]
+        )
+        pips_html = f'<div class="kpi-pips">{pip_spans}</div>'
+
+    issues_sub = "Fixed in final" if refuted > 0 else "No issues"
 
     st.markdown(f"""
-    <div class="kpi-strip">
-      <div class="kpi-box">
-        <div class="kpi-lbl">Trust Score</div>
-        <div class="kpi-val" style="color:{trust_color};">{trust_score}%</div>
-        <div class="kpi-bar-track"><div style="width:{trust_score}%; height:100%; background:{trust_color}; border-radius:999px;"></div></div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-lbl">Claims Checked</div>
-        <div class="kpi-val">{supported}<span style="font-size:0.9rem; color:#94a3b8; font-weight:600;">/{len(verifications)}</span></div>
-        <div class="kpi-sub">Confirmed</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-lbl">Issues Corrected</div>
-        <div class="kpi-val" style="color:{mistake_color};">{refuted}</div>
-        <div class="kpi-sub">{"Fixed in final" if refuted > 0 else "No issues"}</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-lbl">Exam Gate</div>
-        <div class="kpi-val" style="font-size:1.08rem; color:{gate_color}; margin-top:6px;">{gate_val}</div>
-        <div class="kpi-sub">{gate_sub}</div>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="kpi-strip">
+  <div class="kpi-box">
+    <div class="kpi-lbl">Trust Score</div>
+    <div class="kpi-val" style="color:{trust_color};">{trust_score}%</div>
+    <div class="kpi-bar-track"><div style="width:{trust_score}%; height:100%; background:{trust_color}; border-radius:999px;"></div></div>
+  </div>
+  <div class="kpi-box">
+    <div class="kpi-lbl">Claims Checked</div>
+    <div class="kpi-val">{supported}<span style="font-size:0.9rem; color:#94a3b8; font-weight:600;">/{len(verifications)}</span></div>
+    {pips_html if pips_html else '<div class="kpi-sub">Confirmed</div>'}
+  </div>
+  <div class="kpi-box">
+    <div class="kpi-lbl">Issues Corrected</div>
+    <div class="kpi-val" style="color:{mistake_color};">{refuted}</div>
+    <div class="kpi-sub">{issues_sub}</div>
+  </div>
+  <div class="kpi-box">
+    <div class="kpi-lbl">Exam Gate</div>
+    <div class="kpi-val" style="font-size:1.05rem; color:{gate_color}; margin-top:6px;">{gate_val}</div>
+    <div class="kpi-sub">{gate_sub}</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
     st.markdown("""
-    <div class="step-row">
-      <div class="step-left">
-        <span class="step-num num-slate">STEP 01</span>
-        <span class="step-heading">Initial Draft</span>
-      </div>
-      <span class="step-tag">Gemini · From memory</span>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="step-row">
+  <div class="step-left">
+    <span class="step-num num-slate">STEP 01</span>
+    <span class="step-heading">Initial Draft</span>
+  </div>
+  <span class="step-tag">Gemini · From memory</span>
+</div>
+""", unsafe_allow_html=True)
 
     draft_text = msg["draft_text"] or ""
     draft_box = st.container(height=260, border=True) if len(draft_text) > 700 else st.container(border=True)
@@ -386,14 +995,14 @@ def render_assistant_message(msg, turn_index):
     caught = [v for v in verifications if v.get("status") != "SUPPORTED"]
     step2_badge = "num-rose" if caught else "num-green"
     st.markdown(f"""
-    <div class="step-row">
-      <div class="step-left">
-        <span class="step-num {step2_badge}">STEP 02</span>
-        <span class="step-heading">Independent Audit · {len(caught)} issue(s) found</span>
-      </div>
-      <span class="step-tag">Live sources</span>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="step-row">
+  <div class="step-left">
+    <span class="step-num {step2_badge}">STEP 02</span>
+    <span class="step-heading">Independent Audit · {len(caught)} issue(s) found</span>
+  </div>
+  <span class="step-tag">Live sources</span>
+</div>
+""", unsafe_allow_html=True)
 
     if caught:
         for idx, h in enumerate(caught, 1):
@@ -404,18 +1013,18 @@ def render_assistant_message(msg, turn_index):
             quote_safe = html.escape(str(h.get("evidence_quote", "")))
 
             st.markdown(f"""
-            <div class="diff-card">
-              <div class="diff-wrong">
-                <strong>❌ Issue #{idx} in draft:</strong>
-                <span class="err-pill">{err_type}</span><br>
-                {claim_safe}
-              </div>
-              <div class="diff-right">
-                <strong>✅ Correction:</strong> {corr_safe}
-                <span class="diff-src">🔍 Source: {src_safe} — {quote_safe}</span>
-              </div>
-            </div>
-            """, unsafe_allow_html=True)
+<div class="diff-card">
+  <div class="diff-wrong">
+    <strong>❌ Issue #{idx} in draft:</strong>
+    <span class="err-pill">{err_type}</span><br>
+    {claim_safe}
+  </div>
+  <div class="diff-right">
+    <strong>✅ Correction:</strong> {corr_safe}
+    <span class="diff-src">🔍 Source: {src_safe} — {quote_safe}</span>
+  </div>
+</div>
+""", unsafe_allow_html=True)
     else:
         st.markdown(
             '<div class="clean-verified-banner">✅ No factual errors found in the draft.</div>',
@@ -434,15 +1043,15 @@ def render_assistant_message(msg, turn_index):
         else "Verified Answer"
     )
     st.markdown(f"""
-    <div class="step-row">
-      <div class="step-left">
-        <span class="step-num num-royal">STEP 03</span>
-        <span class="step-heading">{step3_title}</span>
-      </div>
-      <span class="step-tag">Final</span>
-    </div>
-    <div class="verified-accent-bar"></div>
-    """, unsafe_allow_html=True)
+<div class="step-row">
+  <div class="step-left">
+    <span class="step-num num-royal">STEP 03</span>
+    <span class="step-heading">{step3_title}</span>
+  </div>
+  <span class="step-tag">Final</span>
+</div>
+<div class="verified-accent-bar"></div>
+""", unsafe_allow_html=True)
 
     with st.container(border=True):
         st.markdown(msg["final_verified_answer"])
@@ -494,23 +1103,28 @@ def render_assistant_message(msg, turn_index):
 # ==========================================
 selected_prompt = None
 if not st.session_state.messages:
-    st.markdown("""
-    <div class="welcome-panel">
-      <span class="welcome-kicker">✻</span>
-      <h2>What would you like to verify?</h2>
-      <p>Ask anything. A second AI fact-checks the answer against live sources before it reaches you.</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(f"""
+<div class="welcome-panel">
+  <div class="welcome-kicker-box">{PRISM_LOGO_LG}</div>
+  <h2>What would you like to <span>verify?</span></h2>
+  <p>Ask anything. A second AI fact-checks the answer against live sources before it reaches you.</p>
+  <div class="prism-flow-strip">
+    <span>01 · Initial Draft</span>
+    <span class="prism-flow-arrow">→</span>
+    <span>02 · Live Evidence Audit</span>
+    <span class="prism-flow-arrow">→</span>
+    <span>03 · Verified Answer</span>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
-    
-         
-       
+
 # ==========================================
 # CHAT HISTORY DISPLAY
 # ==========================================
 assistant_counter = 0
 for msg in st.session_state.messages:
-    avatar = "👤" if msg["role"] == "user" else "🔎"
+    avatar = "👤" if msg["role"] == "user" else "🔷"
     with st.chat_message(msg["role"], avatar=avatar):
         if msg["role"] == "user":
             st.markdown(msg["content"])
@@ -537,7 +1151,7 @@ if user_query:
     with st.chat_message("user", avatar="👤"):
         st.markdown(user_query)
 
-    with st.chat_message("assistant", avatar="🔎"):
+    with st.chat_message("assistant", avatar="🔷"):
         status_label = (
             "Verifying with Exam Gate..."
             if study_mode
